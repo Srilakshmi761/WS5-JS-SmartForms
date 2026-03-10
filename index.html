@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Forms Demonstration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip link for accessibility -->
+    <main class="container">
+        <h1>Sign up</h1>
+        <div id="error-summary" class="visually-hidden" role="alert" aria-live="assertive">
+            <form id="signupForm" novalidate>
+                <fieldset>
+
+                    <!-- Name field -->
+                    <legend>Your details</legend>
+                    <label for="name">Full Name</label>
+                    <input id="name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="nameHelp">    
+                    <small id="nameHelp" class="help">Enter your first and last name.</small>
+                    <p class ="error" id ="nameError"></p>
+                    
+                    <!-- Email field -->
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required autocomplete="email">
+                    <p class ="error" id ="emailError"></p> 
+
+                    <!-- Password field -->
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" required minlength="8" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}" aria-describedby="passwordHelp">
+                    <small id="passwordHelp" class="help">Must be at least 8 characters and include uppercase, lowercase, and a number.</small>
+                    <p class ="error" id ="passwordError"></p> 
+
+                    <!-- Phone field -->
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" name="phone" type="tel" inputmode="tel" pattern="\+?[0-9\s-]{7,15}" placeholder="+358 40 123 4567" aria-describedby="phoneHelp">
+                    <small id="phoneHelp" class="help">Format: +358 40 123 4567</small>
+                    <p class ="error" id ="phoneError"></p> 
+
+                    <!-- Company representative toggle -->
+                    <label>
+                        <input id="companyToggle" type="checkbox">
+                        <span>Company Representative</span>
+                    </label>
+
+                    <div id="companyFields" class="hidden">
+                        <label for="company">Company Name</label>
+                        <input id="company" name="company" type="text" minlength="3">
+                        <p class ="error" id="companyError"></p>
+                    </div>
+                </fieldset>
+
+                <!-- Honeypot field for spam prevention -->
+                <input type="text" id ="hp" tabindex ="-1" autocomplete="off" aria-hidden="true"style ="position:absolute; left:-9999px;">   
+
+                <!-- Submit and clear buttons -->
+                <button type="submit" class="btn">Create Account</button>
+                <button type="button" id="clearBtn" class="btn-secondary">Clear</button>
+               
+            </form>
+        </div>  
+    </main>
+    <!-- JavaScript for form validation and interactivity -->
+    <script src="app.js"></script>
+</body>
+</html>
